@@ -222,6 +222,69 @@ Summary (reference date: 2026-12-06)
 SAMPLE_DEMO_EXIT=0
 ```
 
+## 7. Container image — Dockerfile added, image NOT build-verified
+
+Date: 2026-12-06. Standing rule: Docker or Podman by default. A
+multi-stage `Dockerfile` was added (`rust:1.100-bookworm` builder,
+`cargo build --release`, minimal `debian:bookworm-slim` final image,
+non-root user, `ENTRYPOINT ["bidscan"]`), plus `.dockerignore`
+(excludes `target/` and `.git`). The same file serves both engines;
+no compose file (single-binary CLI). No secrets, keys, or network
+access in the image.
+
+**Ollama audit: none.** This repo has NO AI at all — grep for
+`ollama`, `11434`, and `localhost` across the whole tree returns
+nothing, and the manifest has zero dependencies (standard library
+only). Nothing to change on Rule 1.
+
+Re-verification of the native build and tests, 2026-12-06:
+
+Command: `cargo build`
+
+```
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+BUILD_EXIT=0
+```
+
+Command: `cargo test`
+
+```
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running unittests src/main.rs (target/debug/build/bidscan/2bc67bd62debc042/out/bidscan-2bc67bd62debc042)
+
+running 16 tests
+test tests::date_roundtrip ... ok
+test tests::counts_by_status ... ok
+test tests::csv_quoted_fields ... ok
+test tests::due_within_boundaries_are_inclusive_and_exclude_overdue ... ok
+test tests::filter_by_source ... ok
+test tests::filter_by_status_is_case_insensitive ... ok
+test tests::json_live_filtering_matches_csv_semantics ... ok
+test tests::json_live_shape_parses ... ok
+test tests::json_live_shape_rejects_bad_entries ... ok
+test tests::json_string_escapes ... ok
+test tests::parse_bids_loads_sample ... ok
+test tests::parse_bids_rejects_bad_header_and_rows ... ok
+test tests::parse_date_rejects_bad_dates ... ok
+test tests::rfc3339_date_takes_the_listed_calendar_date ... ok
+test tests::sorted_by_due_date ... ok
+test tests::source_label_names_the_mode ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+Command: `which docker podman`
+
+```
+(no output — neither engine installed)
+WHICH_EXIT=1
+```
+
+**Image-build status: NOT VERIFIED.** No Docker or Podman engine
+exists on this machine, so the image was not built or run. The
+Dockerfile and the documented `docker` / `podman` commands are
+untested until an engine is available. Do not claim the image works.
+
 ## Results summary
 
 - `cargo build` — exit 0, compiled cleanly.
@@ -240,3 +303,7 @@ SAMPLE_DEMO_EXIT=0
   with its sample file reference and notes.
 - SAMPLE demo — exit 0, `SAMPLE DATA — 10 entries`, 5 open sample bids
   due within 14 days, total estimated value $183,500.00.
+- Container (2026-12-06) — `Dockerfile` + `.dockerignore` added;
+  Ollama audit: none (no AI in this repo). `cargo build` exit 0,
+  `cargo test` 16 passed, 0 failed. Image **not build-verified**:
+  no Docker or Podman engine on this machine.

@@ -15,12 +15,10 @@ no past-performance claims, no testimonials, and no deployed links
 associated with this tool. See `PROOF.md` for the actual terminal output
 of the build, tests, and sample demo runs.
 
-**Planned repo (not pushed — everything here is local only):**
-`github.com/CopperConsulting/bidscan` — the per-language repo for
-this Rust product under the Copper Consulting organization. The portfolio
-hub that links to all per-language repos is
-`github.com/CopperConsulting/portfolio`. Nothing in this project is
-pushed to GitHub, and no personal account is used.
+**Live repo:** `github.com/CopperConsulting/bidscan` — the per-language
+repo for this Rust product under the Copper Consulting organization.
+The portfolio hub that links to all per-language repos is
+`github.com/CopperConsulting/portfolio`. No personal account is used.
 
 ## What it does
 
@@ -83,7 +81,44 @@ In short: bidscan reads bid data you already have (a bids file
 or a CSV export). It does not scrape, log in to, or submit to any
 procurement portal.
 
-## Install Rust
+## Run with Docker or Podman (recommended)
+
+The same `Dockerfile` serves both engines — no compose file
+(single-binary CLI), no secrets or keys in the image. Build once, run
+anywhere:
+
+```sh
+# Docker
+docker build -t bidscan .
+docker run --rm bidscan --status open --due-within 7
+
+# Podman
+podman build -t bidscan .
+podman run --rm bidscan --status open --due-within 7
+```
+
+`--status open --due-within 7` is the basic command: open bids due
+within 7 days, against the bundled sample data (the container ships
+`data/sample-bids.csv`).
+
+Live mode: mount your bids file read-only and point `--data` at it
+inside the container:
+
+```sh
+# Docker
+docker run --rm -v $(pwd)/data/sample-bids.json:/data/bids.json:ro bidscan --data /data/bids.json --status target --due-within 7 --as-of 2026-12-06
+
+# Podman
+podman run --rm -v $(pwd)/data/sample-bids.json:/data/bids.json:ro bidscan --data /data/bids.json --status target --due-within 7 --as-of 2026-12-06
+```
+
+Image-build status: **not build-verified** — no Docker or Podman
+engine is installed on the build machine (`which docker podman` finds
+neither), so the image has not been built or run. See `PROOF.md`.
+
+## Native install (alternative)
+
+### Install Rust
 
 Rust was not pre-installed on the build machine; it was installed with
 rustup on 2026-12-06:
@@ -95,14 +130,14 @@ source "$HOME/.cargo/env"
 
 Verified toolchain: `rustc 1.100.1`, `cargo 1.100.1`.
 
-## Build
+## Build (native)
 
 ```sh
 cd bidscan
 cargo build
 ```
 
-## Run
+## Run (native)
 
 ```sh
 # LIVE mode: target bids due within 7 days of 2026-12-06 (the sample-JSON demo in PROOF.md)
@@ -135,7 +170,7 @@ Run from this directory: the default sample file is resolved as
 fallback relative to the executable). `--data` and `--file` cannot be
 combined.
 
-## Test
+## Test (native)
 
 ```sh
 cargo test
@@ -153,6 +188,8 @@ and due-date sorting.
 
 | File | What it is |
 | --- | --- |
+| `Dockerfile` | Multi-stage container build (Rust build, minimal final image); serves Docker and Podman |
+| `.dockerignore` | Keeps `target/` and `.git` out of the build context |
 | `Cargo.toml` | Package manifest — no dependencies |
 | `src/main.rs` | The whole program + unit tests (~1000 lines) |
 | `data/sample-bids.csv` | Bundled invented sample data (demo/offline fallback only) |
