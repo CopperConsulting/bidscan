@@ -1,0 +1,33 @@
+[
+  {
+    "agency": "State Transport Dept / State Procurement Office",
+    "due": "2026-12-09T14:00:00-06:00",
+    "file": "bids/1000000002-sample-aluminum/README.md",
+    "id": "1000000002",
+    "kind": "lapac",
+    "notes": "Sample note.",
+    "priority": true,
+    "status": "target",
+    "title": "Sample Aluminum Sheets"
+  },
+  {
+    "agency": "State Corrections Dept / State Procurement Office",
+    "due": "2026-12-18T10:00:00-06:00",
+    "file": "bids/1000000001-sample-packaging/README.md",
+    "id": "1000000001",
+    "kind": "supplies-resell",
+    "notes": "",
+    "status": "no-go",
+    "title": "Sample Packaging Supplies"
+  },
+  {
+    "agency": "State Administration Dept",
+    "due": "2026-12-14T09:00:00-06:00",
+    "file": "bids/1000000003-sample-cleaning/README.md",
+    "id": "1000000003",
+    "kind": "services-sub",
+    "notes": "Sample note.",
+    "status": "open",
+    "title": "Sample Office Cleaning"
+  }
+]

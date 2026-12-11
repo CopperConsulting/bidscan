@@ -58,7 +58,7 @@ The portfolio hub that links to all per-language repos is
   the ops JSON shape (e.g. the bundled `data/sample-bids.json`) and
   bidscan filters and tracks deadlines against those listings.
   The file is read by path only — it is **never copied** into this
-  project. Proven against 168 real entries; see `PROOF.md`.
+  project. See `PROOF.md` for sample runs.
 - **Sample data is only an offline fallback / demo mode.** The bundled
   `data/sample-bids.csv` is used when no `--data` or `--file` is given.
   Every row in it is invented sample data (IDs `SAMPLE-001` …
@@ -193,5 +193,6 @@ and due-date sorting.
 | `Cargo.toml` | Package manifest — no dependencies |
 | `src/main.rs` | The whole program + unit tests (~1000 lines) |
 | `data/sample-bids.csv` | Bundled invented sample data (demo/offline fallback only) |
+| `data/sample-bids.json` | Bundled invented sample data in the bids-file JSON shape (for `--data` demos) |
 | `PROOF.md` | Actual terminal output of `cargo build`, `cargo test`, sample-JSON `--data` runs, and sample CSV runs |
 | `Cargo.lock` | Generated lockfile (no dependencies to lock) |
