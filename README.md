@@ -6,18 +6,22 @@ A standard-library-only Rust CLI (no external crates, no crates.io
 dependency, no network access). It reads bid listings, filters them by
 status, source, and due-within-N-days, and prints a table plus summary
 counts — sorted by due date, so the most urgent deadline is always on
-top. This is a **business tool first, portfolio piece second**: it is
-built to be used day-to-day against the real bidding workflow, with
-sample data only as an offline fallback.
+top. This is a business tool, built to be used day-to-day against the
+real bidding workflow, with sample data only as an offline fallback.
+
+Why this exists: Copper Consulting Agency operates as a
+prime-and-subcontractor middleman chasing small public purchases at
+zero entry capital. Finding contracts and bids — and never missing a
+chaseable deadline — is the objective this tool serves.
 
 **Status: built and tested locally. NOT deployed.** There are no clients,
 no past-performance claims, no testimonials, and no deployed links
 associated with this tool. See `PROOF.md` for the actual terminal output
 of the build, tests, and sample demo runs.
 
-**Live repo:** `github.com/CopperConsulting/bidscan` — the per-language
-repo for this Rust product under the Copper Consulting organization.
-The portfolio hub that links to all per-language repos is
+**Live repo:** `github.com/CopperConsulting/bidscan` — the Rust
+component of the agency's bid-tool suite, under the Copper Consulting
+organization. The hub that indexes the whole suite as one system is
 `github.com/CopperConsulting/portfolio`. No personal account is used.
 
 ## What it does
@@ -196,3 +200,9 @@ and due-date sorting.
 | `data/sample-bids.json` | Bundled invented sample data in the bids-file JSON shape (for `--data` demos) |
 | `PROOF.md` | Actual terminal output of `cargo build`, `cargo test`, sample-JSON `--data` runs, and sample CSV runs |
 | `Cargo.lock` | Generated lockfile (no dependencies to lock) |
+
+## License
+
+Proprietary — Copyright (c) 2026 Copper Consulting Agency, all rights
+reserved. See `LICENSE`. No use, copy, modification, or distribution
+without prior written permission.

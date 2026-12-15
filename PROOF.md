@@ -22,7 +22,7 @@ sample CSV output says `SAMPLE DATA`.
 Command: `cargo build`
 
 ```
-   Compiling bidscan v0.1.0 (/home/hatch/workspace/portfolio/rust/bidscan)
+   Compiling bidscan v0.1.0 (bidscan)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.69s
 BUILD_EXIT=0
 ```
@@ -32,7 +32,7 @@ BUILD_EXIT=0
 Command: `cargo test`
 
 ```
-   Compiling bidscan v0.1.0 (/home/hatch/workspace/portfolio/rust/bidscan)
+   Compiling bidscan v0.1.0 (bidscan)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 2.06s
      Running unittests src/main.rs (target/debug/build/bidscan/2bc67bd62debc042/out/bidscan-2bc67bd62debc042)
 
